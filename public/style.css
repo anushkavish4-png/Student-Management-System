@@ -1,0 +1,143 @@
+body {
+  background: linear-gradient(135deg, #242839 0%, #252b41 100%);
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+} 
+
+html{
+    scroll-behavior: smooth;
+}
+
+.card{
+    background: #F7F7E6;
+    border:none;
+    border-radius:20px;
+    transition:0.4s;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.card:hover{
+    transform: translateY( -5px );
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+  
+}
+
+h2{
+    font-weight:bold;
+}
+
+.form-control{
+    border-radius:10px;
+    padding:12px;
+}
+
+.form-control:focus{
+    box-shadow:0 0 12px rgba(0,123,255,.5);
+}
+
+.btn{
+    border-radius:10px;
+    padding:12px;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+.btn-sm{
+    padding: 4px 10px;
+    font-size: 14px;
+}
+
+.hero{
+   background: linear-gradient(135deg, #1e2e56 0%,  #aa7272 100%);
+    color:white;
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+}
+
+.stats-card {
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0;
+  text-align: center;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.stats-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(13, 110, 253, 0.2);
+}
+
+.stats-card i{
+    font-size:45px;
+    margin-bottom:10px;
+}
+
+.stats-card h3, .stats-card p, .stats-card span{
+    font-weight:bold;
+    color: #111827;
+}
+
+.navbar {
+  background: linear-gradient(135deg,  #1E293B 0%,  #ddcaca 100%) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.navbar-brand{
+    font-size:28px;
+    color: white;
+    font-weight: 700;
+}
+
+.table{
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.table thead{
+    background:#3a7cde;
+    color:white;
+}
+
+
+#searchStudent{
+    border-radius:12px;
+    padding:12px;
+}
+
+
+footer {
+   background: linear-gradient(135deg,  #1E293B 0%,  #886969 100%) !important;
+  color: white;
+  padding: 20px 0;
+}
+
+#studentForm button[type="submit"],
+#studentForm .btn-primary {
+  background: linear-gradient(135deg, #182336 0%, #182336 100%);
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+#studentForm button[type="submit"]:hover,
+#studentForm .btn-primary:hover {
+  background: linear-gradient(135deg, #1E293B,  100%);
+}

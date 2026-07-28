@@ -1,0 +1,37 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #c2c9e9 0%, #c2c9e9 100%);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.card{
+    border:none;
+    border-radius:30%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.btn{
+    border-radius:10px;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.bg-primary {
+  background: #1a3a6b !important;
+}
+
+.btn-primary {
+  background: #1a3a6b !important;
+  border-color: #1a3a6b !important;
+}
+
+.btn-primary:hover {
+  background: #142d54 !important;
+  border-color: #142d54 !important;
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3">
+                <i class="bi bi-mortarboard-fill text-warning"></i>
+                Student Portal☂️
+            </a>
+            <div class="ms-auto d-flex align-items-center">
+                <a href="/logout" class="btn btn-danger" id="logoutBtn">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero section -->
+    <div class="container mt-4">
+        <div class="hero runtded-4 p-5 shadow text-white">
+            <h2 class="fw-bold">
+                👋 Welcome
+            </h2>
+            <p class="mb-0 fs-5">
+                Manage Students Easily with your Student Registration System
+            </p>
+        </div>
+    </div>
+
+
+    <!-- Feature section -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card stats-card">
+                    <i class="bi bi-people-fill text-primary"></i>
+                    <h2 id="totalStudents">0</h2>
+                    <p>Total Students ✨</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card stats-card">
+                    <i class="bi bi-google text-danger"></i>
+                    <h2>Google</h2>
+                    <p class="text-success">Connected 👥</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card stats-card">
+                    <i class="bi bi-server text-success"></i>
+                    <h2>Server</h2>
+                    <p class="text-success">Online 🟢</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Form Section -->
+    <div class="container py-5" id="register">
+        <div class="row">
+            <!-- LEFT : Registration Form -->
+            <div class="col-lg-4">
+                <div class="card shadow-lg p-4">
+                    <h2 class="text-center mb-4">
+                        <i class="bi bi-person-plus-fill text-primary"></i>
+                        Register Student
+                    </h2>
+                        <form id="studentForm">
+                            <div class="mb-3">
+                                <label><i class="bi bi-person-fill"></i> Name</label>
+                                <input type="text" class="form-control" name="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label><i class="bi bi-envelope-fill"></i> Email</label>
+                                <input type="email" class="form-control" name="email" placeholder="example@gmail.com"
+                                    required>
+                            </div>
+                            <div class="mb-3">
+                                <label><i class="bi bi-telephone-fill"></i> Phone</label>
+                                <input type="tel" class="form-control" name="phone" pattern="[0-9]{10}" maxlength="10"
+                                    required>
+                            </div>
+                            <div class="mb-3">
+                                <label><i class="bi bi-lock-fill"></i> Password</label>
+                                <input type="password" class="form-control" id="password" name="password" required>
+                                <small id="strength" class="text-danger"></small>
+                            </div>
+                            <div class="mb-3">
+                                <label><i class="bi bi-lock-fill"></i> Confirm Password</label>
+                                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
+                                    required>
+                                <small id="matchMessage"></small>
+                            </div>
+                            <button id="submitBtn" class="btn btn-primary w-100 py-3 fw-bold" disabled>
+                                <i class="bi bi-person-plus-fill"></i>
+                                Register Student
+                            </button>
+                        </form>
+                </div>
+            </div>
+
+            <!-- RIGHT : Student Table -->
+
+            <div class="col-lg-8">
+                <div class="card shadow-lg p-4">
+                    <h2 class="text-center mb-4"><i class="bi bi-table"></i>Registered Students</h2>
+                    <div class="mb-4">
+                        <input type="text" class="form-control" id="searchStudent" placeholder="🔍 Search Student">
+                    </div>
+                    <table class="table table-hover table-striped">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <h5>Student Registration System</h5>
+        <p> Developed by <b>Anushka ♥︎♥︎</b></p>
+        <p> Node.js • Express • MongoDB • JWT • Bootstrap</p>
+    </footer>
+
+
+    <style>
+  /* Bootstrap ki default card class ko target karne ke liye */
+  .card {
+    background-color: rgb(202, 202, 240) !important; /* Premium Soft Off-White Color */
+    border: none !important; /* Subtle premium border */
+    border-radius: 15px !important; /* Soft corners */
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+  }
+
+  /* Card ke andar ke headings aur text ko dark navy karne ke liye */
+  .card h2,
+  .card h3,
+  .card h5,
+  .card p,
+  .card div,
+  .card span {
+    color: #0F172A !important; 
+  }
+
+  /* Card par jab mouse cursor jaye toh smooth animation aur white lift mile */
+  .card:hover {
+    transform: translateY(-8px) !important;
+    background-color: rgb(222, 144, 157) !important;
+    box-shadow: 0 15px 30px rgba(41, 56, 92, 0.12) !important;
+  }
+
+  * Table ke andar jo Edit button hai usko target karne ke liye */
+.table .btn-primary, 
+.table .btn-outline-primary,
+.table a[href*="edit"] {
+    background-color: rgb(99, 99, 235) !important; /* Premium Warm Amber/Yellow Color */
+    color: #FFFFFF !important; /* Dark text perfect readability ke liye */
+    border: 1px solid #0F172A !important;
+    font-weight: 600 !important;
+    padding: 6px 14px !important;
+    border-radius: 6px !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+/* Jab Edit button par mouse cursor le jayein (Hover) */
+.table .btn-primary:hover,
+.table .btn-outline-primary:hover,
+.table a[href*="edit"]:hover {
+    background-color:  #201939!important; /* Halka sa deep golden on hover */
+    background: #201939 !important;
+    color: #FFFFFF !important; /* Hover hote hi text white ho jayega */
+    transform: translateY(-2px) !important; /* Chota sa floating effect */
+}
+
+</style>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/script.js"></script>
+</body>
+
+</html>
